@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SIAEC - Sistema Integrado de Actividades de Envolvimento Comunitário</title>
+<style>
+:root{
+  --brand:#0077b6; --brand-dark:#005f8a; --muted:#555; --bg:#e0f0ff; --form-bg:#0077b6;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Calibri, Arial, sans-serif;background:var(--bg);margin:0;padding:20px;color:#222}
+.container{max-width:1200px;margin:0 auto}
+.header{background:var(--brand);color:#fff;padding:14px 18px;border-radius:8px}
+.header h1{margin:0;font-size:20px}
+.card{background:var(--form-bg);padding:14px;border-radius:8px;margin-top:16px;box-shadow:0 2px 6px rgba(0,0,0,0.08);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1;min-width:220px}
+label{display:block;font-size:14px;margin:6px 0 4px}
+input[type="text"], input[type="number"], input[type="date"], select, textarea, input[type="password"]{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;}
+button{background:#fff;color:var(--brand);border:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:bold}
+button.gray{background:#ccc;color:#222}
+button.red{background:#e63946;color:#fff}
+button.green{background:#2a9d8f;color:#fff}
+.small{padding:6px 8px;font-size:13px}
+.footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+.table{width:100%;border-collapse:collapse;margin-top:10px;background:#fff;color:#222}
+.table th,.table td{border:1px solid #ddd;padding:6px;text-align:center;font-size:13px}
+.table th{background:#e9f4ff;color:var(--brand)}
+.actions{display:flex;gap:6px;justify-content:center}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.login-center{max-width:420px;margin:40px auto}
+.welcome{background:#cfe8ff;padding:12px;border-radius:8px;border:1px solid #b0d4f1;color:#222}
+.card .section-title{margin:0 0 8px 0;color:#fff;font-size:16px}
+.select-inline{display:flex;gap:8px;align-items:center}
+.table-responsive{overflow:auto;background:#fff;padding:8px;border-radius:6px;color:#222}
+input[readonly]{background:#f1f5f9}
+strong{color:#222}
+@media(max-width:800px){ .row{flex-direction:column} .col{min-width:unset} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header card">
+<h1>SIAEC - Sistema Integrado de Actividades de Envolvimento Comunitário</h1>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="card login-center">
+<div class="welcome">
+<h2 style="margin:0; color:var(--brand)">Bem-vindo ao SIAEC - SESP</h2>
+<p class="note">
+🧩 Validação automática dos dados.<br>
+📊 Análise rápida e geração de relatórios.<br>
+🔗 Melhor supervisão e comunicação.
+</p>
+<p class="note"><strong>Assistência Técnica:</strong><br>
+📞 865987513 / 847489295<br>
+📧 juvenciopedrojose@gmail.com</p>
+</div>
+<div style="margin-top:12px">
+<label for="loginUser">Usuário</label>
+<input id="loginUser" type="text" placeholder="Nome de usuário">
+<label for="loginPass">Senha</label>
+<input id="loginPass" type="password" placeholder="Palavra-passe">
+<div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+<button onclick="doLogin()">Entrar</button>
+</div>
+</div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+<!-- Formulário -->
+<div class="card">
+<h3 class="section-title">Registar Actividade</h3>
+<div class="row">
+<div class="col">
+<label>Área / Distrito</label>
+<select id="areaForm"><option value="">-- Seleccione --</option>
+<option>CHEMBA</option><option>MULIMA</option><option>CATULENE</option><option>SENHABUZUA</option>
+<option>CHIRAMBA</option><option>CORREIA</option><option>JEQUICENE</option><option>QUARENTA</option>
+<option>NDANGO</option><option>GOE</option><option>3 DE FEVEREIRO</option><option>CADO</option>
+</select>
+<label>Tema</label>
+<select id="temaForm"><option value="">-- Seleccione --</option>
+<option>Malaria</option><option>Diareia</option><option>Colera</option><option>PFA</option>
+<option>Sarampo</option><option>Cal. de vacinacao</option><option>Imp/cart-saud-da crianca</option>
+<option>Covid-19/Mpox</option><option>Tuberulose</option><option>Lepra</option>
+<option>Biosseguranca</option><option>Nutricao</option><option>Aleitamento Materno</option>
+<option>Vitamina A</option><option>ATS</option><option>Drogas</option>
+<option>Plan. Familiar</option><option>CPP</option><option>CPN</option>
+<option>PTV</option><option>ITS/HIV-Sida</option><option>San. do Meio</option>
+<option>Trat. de agua</option><option>Saud. Sex. Reprodutiva</option>
+<option>Saude Ocular</option><option>Saude Oral</option><option>Hig. Ind/Colectiva</option>
+<option>Dir/Deveres do doente</option><option>Outros</option>
+</select>
+<label>Período</label>
+<select id="periodoForm" onchange="popularMesesForm()">
+<option value="Mensal">Mensal</option>
+<option value="Trimestral">Trimestral</option>
+<option value="Semestral">Semestral</option>
+<option value="Nonanestral">Nonanestral</option>
+<option value="Anual">Anual</option>
+</select>
+<label>Mês</label>
+<select id="mesForm"></select>
+<label>Ano</label>
+<input id="anoForm" type="number" value="2025">
+</div>
+
+<div class="col">
+<h4 style="margin-top:0">Palestras e Participantes</h4>
+<label>Palestras US</label><input id="palestrasUS" type="number" value="0" min="0" oninput="atualizarTotais()">
+<label>Palestras ACS</label><input id="palestrasACS" type="number" value="0" min="0" oninput="atualizarTotais()">
+<label>Palestras Brigada</label><input id="palestrasBrigada" type="number" value="0" min="0" oninput="atualizarTotais()">
+<label>Palestras Rádio</label><input id="palestrasRadio" type="number" value="0" min="0" oninput="atualizarTotais()">
+<label>Total Palestras</label><input id="totalPalestras" type="number" readonly>
+<label>Participantes US</label><input id="partUS" type="number" value="0" min="0" oninput="atualizarTotais()">
+<label>Participantes ACS</label><input id="partACS" type="number" value="0" min="0" oninput="atualizarTotais()">
+<label>Participantes Brigada</label><input id="partBrigada" type="number" value="0" min="0" oninput="atualizarTotais()">
+<label>Participantes Rádio</label><input id="partRadio" type="number" value="0" min="0" oninput="atualizarTotais()">
+<label>Total Participantes</label><input id="totalPart" type="number" readonly>
+</div>
+
+<div class="col">
+<h4 style="margin-top:0">Outras Actividades</h4>
+<label>Visitas</label><input id="visitas" type="number" value="0" min="0">
+<label>Debates</label><input id="debates" type="number" value="0" min="0">
+<label>Reuniões CS</label><input id="reunioesCS" type="number" value="0" min="0">
+<label>Reuniões CC</label><input id="reunioesCC" type="number" value="0" min="0">
+<label>Cloro (L)</label><input id="cloro" type="number" step="0.1" value="0" min="0">
+<label>Certeza</label><input id="certeza" type="number" value="0" min="0">
+<label>Mercados</label><input id="mercados" type="number" value="0" min="0">
+<label>Reuniões Comunitárias</label><input id="reunioesComunitarias" type="number" value="0" min="0">
+<label>Famílias c/ Latrinas</label><input id="familiasComLatrinas" type="number" value="0" min="0" oninput="calcularCasas()">
+<label>Famílias s/ Latrinas</label><input id="familiasSemLatrinas" type="number" value="0" min="0" oninput="calcularCasas()">
+<label>Casas</label><input id="casas" type="number" readonly>
+<label>Escolas</label><input id="escolas" type="number" value="0" min="0">
+<label>Feiras</label><input id="feiras" type="number" value="0" min="0">
+</div>
+</div>
+
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+<button onclick="guardar('Rascunho')" class="small">💾 Guardar Rascunho</button>
+<button onclick="guardar('Validado')" class="small">✅ Validar</button>
+<button class="green small" onclick="enviarGoogleSheets()">📤 Enviar para Google Sheets</button>
+<button class="gray small" onclick="limparFormulario()">Limpar</button>
+</div>
+</div>
+
+<!-- Filtros & Backup -->
+<div class="card">
+<h3 class="section-title">Filtros & Backup</h3>
+<div class="row">
+<div class="col">
+<label>Área</label>
+<select id="filterArea"><option>Todos</option>
+<option>CHEMBA</option><option>MULIMA</option><option>CATULENE</option><option>SENHABUZUA</option>
+<option>CHIRAMBA</option><option>CORREIA</option><option>JEQUICENE</option><option>QUARENTA</option>
+<option>NDANGO</option><option>GOE</option><option>3 DE FEVEREIRO</option><option>CADO</option>
+</select>
+<label>Tema</label>
+<select id="filterTema"><option>Todos</option>
+<option>Malaria</option><option>Diareia</option><option>Colera</option><option>PFA</option>
+<option>Sarampo</option><option>Cal. de vacinacao</option><option>Imp/cart-saud-da crianca</option>
+<option>Covid-19/Mpox</option><option>Tuberulose</option><option>Lepra</option>
+<option>Biosseguranca</option><option>Nutricao</option><option>Aleitamento Materno</option>
+<option>Vitamina A</option><option>ATS</option><option>Drogas</option>
+<option>Plan. Familiar</option><option>CPP</option><option>CPN</option>
+<option>PTV</option><option>ITS/HIV-Sida</option><option>San. do Meio</option>
+<option>Trat. de agua</option><option>Saud. Sex. Reprodutiva</option>
+<option>Saude Ocular</option><option>Saude Oral</option><option>Hig. Ind/Colectiva</option>
+<option>Dir/Deveres do doente</option><option>Outros</option>
+</select>
+</div>
+<div class="col">
+<label>Período</label>
+<select id="filterPeriodo" onchange="popularMesesFilter()">
+<option value="Mensal">Mensal</option><option value="Trimestral">Trimestral</option>
+<option value="Semestral">Semestral</option><option value="Nonanestral">Nonanestral</option>
+<option value="Anual">Anual</option>
+</select>
+<label>Mês</label><select id="filterMes"></select>
+<label>Ano</label><input id="filterAno" type="number" value="2025">
+</div>
+<div class="col">
+<label>Backup / Import / Export</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button onclick="atualizarTabelasFiltradas()">Gerar Relatório</button>
+<button class="gray" onclick="limparFiltros()">Limpar Filtros</button>
+<button class="small" onclick="exportarJSON()">📤 Exportar JSON</button>
+<label class="small" style="display:inline-block">
+📥 Importar JSON <input id="importFile" type="file" accept=".json" onchange="importarJSON(event)" style="display:inline-block;margin-left:6px">
+</label>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Tabelas -->
+<div class="card">
+<h3 class="section-title">Resumo por Área de Saúde (Palestras)</h3>
+<div class="table-responsive">
+<table id="tabelaPalestras" class="table"><thead>
+<tr>
+<th>Editar</th><th>Validar</th><th>Remover</th><th>Área</th><th>Tema</th><th>Palestras US</th><th>Palestras ACS</th><th>Palestras Brigada</th>
+<th>Palestras Rádio</th><th>Total Palestras</th><th>Participantes US</th><th>Participantes ACS</th>
+<th>Participantes Brigada</th><th>Participantes Rádio</th><th>Total Participantes</th><th>Status</th>
+</tr></thead><tbody></tbody></table>
+</div>
+</div>
+
+<div class="card">
+<h3 class="section-title">Resumo de Outras Actividades</h3>
+<div class="table-responsive">
+<table id="tabelaOutras" class="table"><thead>
+<tr>
+<th>Editar</th><th>Validar</th><th>Remover</th><th>Área</th><th>Visitas</th><th>Debates</th><th>Reuniões CS</th><th>Reuniões CC</th><th>Cloro</th>
+<th>Certeza</th><th>Mercados</th><th>Reuniões Comunit.</th><th>Famílias c/ Latrinas</th><th>Famílias s/ Latrinas</th>
+<th>Casas</th><th>Escolas</th><th>Feiras</th><th>Status</th>
+</tr></thead><tbody></tbody></table>
+</div>
+</div>
+
+<div class="card">
+<h3 class="section-title">Resumo Geral por Área (Palestras)</h3>
+<div class="table-responsive">
+<table id="tabelaResumoPalestras" class="table"><thead>
+<tr><th>Área</th><th>Palestras US</th><th>Palestras ACS</th><th>Palestras Brigada</th>
+<th>Palestras Rádio</th><th>Total Palestras</th><th>Participantes US</th><th>Participantes ACS</th>
+<th>Participantes Brigada</th><th>Participantes Rádio</th><th>Total Participantes</th></tr>
+</thead><tbody></tbody></table>
+</div>
+</div>
+
+<div class="card">
+<h3 class="section-title">Resumo Geral por Área (Outras Actividades)</h3>
+<div class="table-responsive">
+<table id="tabelaResumoOutras" class="table"><thead>
+<tr><th>Área</th><th>Visitas</th><th>Debates</th><th>Reuniões CS</th><th>Reuniões CC</th><th>Cloro</th>
+<th>Certeza</th><th>Mercados</th><th>Reuniões Comunit.</th><th>Famílias c/ Latrinas</th><th>Famílias s/ Latrinas</th>
+<th>Casas</th><th>Escolas</th><th>Feiras</th></tr>
+</thead><tbody></tbody></table>
+</div>
+</div>
+
+</div> <!-- END APP -->
+</div>
+
+<script>
+let db = JSON.parse(localStorage.getItem("siaecDB")||"[]");
+let editId=null;
+const meses={
+  Mensal:["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
+  Trimestral:["Janeiro-Marco","Abril-Junho","Julho-Setembro","Outubro-Dezembro"],
+  Semestral:["Janeiro-Junho","Julho-Dezembro"],
+  Nonanestral:["Janeiro-Setembro","Outubro-Dezembro"],
+  Anual:["Janeiro-Dezembro"]
+};
+const GSHEET_URL="https://script.google.com/macros/s/AKfycbyUio6kXSh9ub2Uu_vmjDQI2ZMqKIWmr22JW6GjX8BUIys4QKpUJCl_KGBtzF1fQIF4Rw/exec";
+
+function doLogin(){
+  const u=document.getElementById("loginUser").value.trim();
+  const p=document.getElementById("loginPass").value.trim();
+  if(u==="Juvencio95" && p==="Juvencio123"){
+    document.getElementById("loginScreen").style.display="none";
+    document.getElementById("app").style.display="block";
+    popularMesesForm(); popularMesesFilter();
+    atualizarTabelasFiltradas();
+  } else alert("Usuário ou senha incorreta");
+}
+
+function popularMesesForm(){
+  const p=document.getElementById("periodoForm").value;
+  const select=document.getElementById("mesForm"); select.innerHTML="";
+  meses[p].forEach(m=>{let o=document.createElement("option"); o.text=m; select.add(o);});
+}
+
+function popularMesesFilter(){
+  const p=document.getElementById("filterPeriodo").value;
+  const select=document.getElementById("filterMes"); select.innerHTML="";
+  meses[p].forEach(m=>{let o=document.createElement("option"); o.text=m; select.add(o);});
+}
+
+function atualizarTotais(){
+  const tP=Number(document.getElementById("palestrasUS").value)+Number(document.getElementById("palestrasACS").value)+Number(document.getElementById("palestrasBrigada").value)+Number(document.getElementById("palestrasRadio").value);
+  document.getElementById("totalPalestras").value=tP;
+  const tPart=Number(document.getElementById("partUS").value)+Number(document.getElementById("partACS").value)+Number(document.getElementById("partBrigada").value)+Number(document.getElementById("partRadio").value);
+  document.getElementById("totalPart").value=tPart;
+}
+
+function calcularCasas(){
+  const c1=Number(document.getElementById("familiasComLatrinas").value||0);
+  const c2=Number(document.getElementById("familiasSemLatrinas").value||0);
+  document.getElementById("casas").value=c1+c2;
+}
+
+function limparFormulario(){
+  document.querySelectorAll("#app input").forEach(i=>{if(i.type!="readonly") i.value=i.type=="number"?0:"";});
+  document.querySelectorAll("#app select").forEach(s=>s.selectedIndex=0);
+  atualizarTotais(); calcularCasas(); editId=null;
+}
+
+function guardar(status){
+  const reg={
+    id: editId||Date.now(),
+    area:document.getElementById("areaForm").value, tema:document.getElementById("temaForm").value,
+    periodo:document.getElementById("periodoForm").value, mes:document.getElementById("mesForm").value,
+    ano:document.getElementById("anoForm").value,
+    palestrasUS:Number(document.getElementById("palestrasUS").value), palestrasACS:Number(document.getElementById("palestrasACS").value),
+    palestrasBrigada:Number(document.getElementById("palestrasBrigada").value), palestrasRadio:Number(document.getElementById("palestrasRadio").value),
+    totalPalestras:Number(document.getElementById("totalPalestras").value),
+    partUS:Number(document.getElementById("partUS").value), partACS:Number(document.getElementById("partACS").value),
+    partBrigada:Number(document.getElementById("partBrigada").value), partRadio:Number(document.getElementById("partRadio").value),
+    totalPart:Number(document.getElementById("totalPart").value),
+    visitas:Number(document.getElementById("visitas").value), debates:Number(document.getElementById("debates").value),
+    reunioesCS:Number(document.getElementById("reunioesCS").value), reunioesCC:Number(document.getElementById("reunioesCC").value),
+    cloro:Number(document.getElementById("cloro").value), certeza:Number(document.getElementById("certeza").value),
+    mercados:Number(document.getElementById("mercados").value), reunioesComunitarias:Number(document.getElementById("reunioesComunitarias").value),
+    familiasComLatrinas:Number(document.getElementById("familiasComLatrinas").value), familiasSemLatrinas:Number(document.getElementById("familiasSemLatrinas").value),
+    casas:Number(document.getElementById("casas").value), escolas:Number(document.getElementById("escolas").value),
+    feiras:Number(document.getElementById("feiras").value), status:status
+  };
+  if(editId){
+    const idx=db.findIndex(r=>r.id===editId); db[idx]=reg; editId=null;
+  } else db.push(reg);
+  salvarDB(); limparFormulario(); atualizarTabelasFiltradas();
+}
+
+function salvarDB(){ localStorage.setItem("siaecDB",JSON.stringify(db)); }
+
+function filtrarDados(){
+  const fArea=document.getElementById("filterArea").value;
+  const fTema=document.getElementById("filterTema").value;
+  const fPeriodo=document.getElementById("filterPeriodo").value;
+  const fMes=document.getElementById("filterMes").value;
+  const fAno=document.getElementById("filterAno").value;
+  return db.filter(r=>r.status==="Validado" && (fArea==="Todos"||r.area===fArea) && (fTema==="Todos"||r.tema===fTema) && r.periodo===fPeriodo && r.mes===fMes && r.ano==fAno);
+}
+
+function atualizarTabelasFiltradas(){
+  const dados=filtrarDados();
+  const tPalestras=document.querySelector("#tabelaPalestras tbody");
+  const tOutras=document.querySelector("#tabelaOutras tbody");
+  tPalestras.innerHTML=""; tOutras.innerHTML="";
+
+  dados.forEach(r=>{
+    let tr=document.createElement("tr");
+    tr.innerHTML=`<td><button class="small" onclick="editar(${r.id})">✏️</button></td>
+    <td><button class="small green" onclick="validar(${r.id})">✅</button></td>
+    <td><button class="small red" onclick="remover(${r.id})">🗑️</button></td>
+    <td>${r.area}</td><td>${r.tema}</td>
+    <td>${r.palestrasUS}</td><td>${r.palestrasACS}</td><td>${r.palestrasBrigada}</td>
+    <td>${r.palestrasRadio}</td><td>${r.totalPalestras}</td>
+    <td>${r.partUS}</td><td>${r.partACS}</td><td>${r.partBrigada}</td>
+    <td>${r.partRadio}</td><td>${r.totalPart}</td><td>${r.status}</td>`;
+    tPalestras.appendChild(tr);
+
+    let trO=document.createElement("tr");
+    trO.innerHTML=`<td><button class="small" onclick="editar(${r.id})">✏️</button></td>
+    <td><button class="small green" onclick="validar(${r.id})">✅</button></td>
+    <td><button class="small red" onclick="remover(${r.id})">🗑️</button></td>
+    <td>${r.area}</td><td>${r.visitas}</td><td>${r.debates}</td><td>${r.reunioesCS}</td><td>${r.reunioesCC}</td>
+    <td>${r.cloro}</td><td>${r.certeza}</td><td>${r.mercados}</td><td>${r.reunioesComunitarias}</td>
+    <td>${r.familiasComLatrinas}</td><td>${r.familiasSemLatrinas}</td><td>${r.casas}</td>
+    <td>${r.escolas}</td><td>${r.feiras}</td><td>${r.status}</td>`;
+    tOutras.appendChild(trO);
+  });
+
+  gerarResumo(dados);
+}
+
+// --- Funções Edição, Remoção, Validação ---
+function editar(id){
+  const r=db.find(x=>x.id===id); if(!r) return;
+  editId=id;
+  Object.keys(r).forEach(k=>{
+    if(document.getElementById(k)) document.getElementById(k).value=r[k];
+  });
+  atualizarTotais(); calcularCasas();
+}
+
+function remover(id){
+  if(confirm("Confirma remover este registro?")){
+    db=db.filter(x=>x.id!==id); salvarDB(); atualizarTabelasFiltradas();
+  }
+}
+
+function validar(id){
+  const r=db.find(x=>x.id===id); if(r){ r.status="Validado"; salvarDB(); atualizarTabelasFiltradas(); }
+}
+
+// --- Export / Import JSON ---
+function exportarJSON(){
+  const dataStr="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(db,null,2));
+  const dlAnchor=document.createElement('a');
+  dlAnchor.setAttribute("href",dataStr); dlAnchor.setAttribute("download","siaecDB.json");
+  document.body.appendChild(dlAnchor); dlAnchor.click(); dlAnchor.remove();
+}
+
+function importarJSON(evt){
+  const file=evt.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(e){ try{ const imported=JSON.parse(e.target.result); db=imported; salvarDB(); atualizarTabelasFiltradas(); alert("Importação concluída!"); } catch(err){alert("Erro no arquivo JSON");}}
+  reader.readAsText(file);
+}
+
+// --- Limpar filtros ---
+function limparFiltros(){ document.getElementById("filterArea").selectedIndex=0; document.getElementById("filterTema").selectedIndex=0; document.getElementById("filterPeriodo").selectedIndex=0; popularMesesFilter(); document.getElementById("filterAno").value="2025"; atualizarTabelasFiltradas(); }
+
+// --- Google Sheets ---
+async function enviarGoogleSheets(){
+  const validos=db.filter(r=>r.status==="Validado");
+  if(validos.length===0){ alert("Não há registros validados para enviar."); return; }
+  try{
+    const resp=await fetch(GSHEET_URL,{method:"POST",body:JSON.stringify(validos)});
+    const res=await resp.json();
+    if(res.success) alert("Registros validados enviados com sucesso para Google Sheets!");
+    else alert("Erro: "+res.error);
+  } catch(err){ alert("Falha na comunicação: "+err); }
+}
+
+// --- Gerar Resumos Automáticos ---
+function gerarResumo(dados){
+  const resumoP={}, resumoO={};
+  dados.forEach(r=>{
+    if(!resumoP[r.area]) resumoP[r.area]={pUS:0,pACS:0,pB:0,pR:0,tP:0,tUS:0,tACS:0,tB:0,tR:0,tPart:0};
+    resumoP[r.area].pUS+=r.palestrasUS; resumoP[r.area].pACS+=r.palestrasACS;
+    resumoP[r.area].pB+=r.palestrasBrigada; resumoP[r.area].pR+=r.palestrasRadio;
+    resumoP[r.area].tP+=r.totalPalestras; resumoP[r.area].tUS+=r.partUS; resumoP[r.area].tACS+=r.partACS;
+    resumoP[r.area].tB+=r.partBrigada; resumoP[r.area].tR+=r.partRadio; resumoP[r.area].tPart+=r.totalPart;
+
+    if(!resumoO[r.area]) resumoO[r.area]={vis:0,deb:0,cs:0,cc:0,cl:0,cer:0,merc:0,rc:0,fCL:0,fSL:0,casa:0,esc:0,feira:0};
+    resumoO[r.area].vis+=r.visitas; resumoO[r.area].deb+=r.debates; resumoO[r.area].cs+=r.reunioesCS; resumoO[r.area].cc+=r.reunioesCC;
+    resumoO[r.area].cl+=r.cloro; resumoO[r.area].cer+=r.certeza; resumoO[r.area].merc+=r.mercados; resumoO[r.area].rc+=r.reunioesComunitarias;
+    resumoO[r.area].fCL+=r.familiasComLatrinas; resumoO[r.area].fSL+=r.familiasSemLatrinas; resumoO[r.area].casa+=r.casas;
+    resumoO[r.area].esc+=r.escolas; resumoO[r.area].feira+=r.feiras;
+  });
+
+  const tbodyP=document.querySelector("#tabelaResumoPalestras tbody"); tbodyP.innerHTML="";
+  Object.keys(resumoP).forEach(a=>{
+    const r=resumoP[a]; let tr=document.createElement("tr");
+    tr.innerHTML=`<td>${a}</td><td>${r.pUS}</td><td>${r.pACS}</td><td>${r.pB}</td><td>${r.pR}</td>
+    <td>${r.tP}</td><td>${r.tUS}</td><td>${r.tACS}</td><td>${r.tB}</td><td>${r.tR}</td><td>${r.tPart}</td>`;
+    tbodyP.appendChild(tr);
+  });
+
+  const tbodyO=document.querySelector("#tabelaResumoOutras tbody"); tbodyO.innerHTML="";
+  Object.keys(resumoO).forEach(a=>{
+    const r=resumoO[a]; let tr=document.createElement("tr");
+    tr.innerHTML=`<td>${a}</td><td>${r.vis}</td><td>${r.deb}</td><td>${r.cs}</td><td>${r.cc}</td><td>${r.cl}</td><td>${r.cer}</td>
+    <td>${r.merc}</td><td>${r.rc}</td><td>${r.fCL}</td><td>${r.fSL}</td><td>${r.casa}</td><td>${r.esc}</td><td>${r.feira}</td>`;
+    tbodyO.appendChild(tr);
+  });
+}
+
+// Inicialização
+popularMesesForm(); popularMesesFilter(); atualizarTabelasFiltradas();
+</script>
+
+</body>
+</html>
